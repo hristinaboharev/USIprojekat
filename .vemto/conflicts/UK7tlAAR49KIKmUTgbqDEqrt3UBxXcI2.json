@@ -1,0 +1,9 @@
+{
+    "conflicts": [
+        {
+            "id": "522e3557-c943-4328-a5bc-26f110515da1",
+            "currentContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Soba;\nuse Illuminate\\Database\\Seeder;\nuse Illuminate\\Support\\Facades\\DB;\n\nclass SobaSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        // Soba::factory()\n        //     ->count(5)\n        //     ->create();\n\n        DB::table('Soba')->insert([\n            ['Cena' => 101, 'tip_sobe_id' => 1],\n            ['Cena' => 102, 'tip_sobe_id' => 1],\n            ['Cena' => 103, 'tip_sobe_id' => 1],\n            ['Cena' => 104, 'tip_sobe_id' => 1],\n            ['Cena' => 202, 'tip_sobe_id' => 2],\n            ['Cena' => 301, 'tip_sobe_id' => 3],\n            ['Cena' => 302, 'tip_sobe_id' => 3],\n            ['Cena' => 303, 'tip_sobe_id' => 3],\n            ['Cena' => 401, 'tip_sobe_id' => 4],\n        ]);\n    }\n}\n",
+            "newContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Soba;\nuse Illuminate\\Database\\Seeder;\n\nclass SobaSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        Soba::factory()\n            ->count(5)\n            ->create();\n    }\n}\n"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "conflicts": [
+        {
+            "id": "29a8e7f0-52df-4976-b64e-10934751aeb5",
+            "currentContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Gost;\nuse Illuminate\\Database\\Seeder;\nuse Illuminate\\Support\\Facades\\DB;\n\nclass GostSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        // Gost::factory()\n        //     ->count(5)\n        //     ->create();\n        DB::table('Gost')->insert([\n            ['Ime' => 'Jovana', 'Prezime' => 'Mitić', 'Email' => 'jovana.mitic@email.com'],\n            ['Ime' => 'Nikola', 'Prezime' => 'Marković', 'Email' => 'nikola.markovic@email.com'],\n            ['Ime' => 'Maja', 'Prezime' => 'Jovanović', 'Email' => 'maja.jovanovic@email.com'],\n            ['Ime' => 'Luka', 'Prezime' => 'Stefanović', 'Email' => 'luka.stefanovic@email.com'],\n            ['Ime' => 'Milica', 'Prezime' => 'Petrović', 'Email' => 'sara.petrovic@email.com'],\n        ]);\n        \n    }\n}\n",
+            "newContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Gost;\nuse Illuminate\\Database\\Seeder;\n\nclass GostSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        Gost::factory()\n            ->count(5)\n            ->create();\n    }\n}\n"
+        }
+    ]
+}

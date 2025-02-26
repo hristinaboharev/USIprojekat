@@ -1,0 +1,9 @@
+{
+    "conflicts": [
+        {
+            "id": "a211f122-8f7d-43bb-8558-b21f610c22f3",
+            "currentContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\TipSobe;\nuse Illuminate\\Database\\Seeder;\nuse Illuminate\\Support\\Facades\\DB;\n\nclass TipSobeSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        // TipSobe::factory()\n        //     ->count(5)\n        //     ->create();\n\n        DB::table('TipSobe')->insert([\n            ['TipSobe' => 'Jednokrevetna'],\n            ['TipSobe' => 'Dvokrevetna'],\n            ['TipSobe' => 'Trokrevetna'],\n            ['TipSobe' => 'Apartman'],\n        ]);\n    }\n}\n",
+            "newContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\TipSobe;\nuse Illuminate\\Database\\Seeder;\n\nclass TipSobeSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        TipSobe::factory()\n            ->count(5)\n            ->create();\n    }\n}\n"
+        }
+    ]
+}

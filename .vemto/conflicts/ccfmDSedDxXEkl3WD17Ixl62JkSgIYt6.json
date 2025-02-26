@@ -1,0 +1,9 @@
+{
+    "conflicts": [
+        {
+            "id": "3a5d2bd5-de3b-4603-8ae4-956f018c2ef8",
+            "currentContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Pozicija;\nuse Illuminate\\Database\\Seeder;\nuse Illuminate\\Support\\Facades\\DB;\n\nclass PozicijaSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        DB::table('Pozicija')->insert([\n            ['NazivPozicije' => 'Recepcioner'],\n            ['NazivPozicije' => 'Administrator'],\n        ]);\n    }\n}\n",
+            "newContent": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\Pozicija;\nuse Illuminate\\Database\\Seeder;\n\nclass PozicijaSeeder extends Seeder\n{\n    /**\n     * Run the database seeds.\n     */\n    public function run(): void\n    {\n        Pozicija::factory()\n            ->count(5)\n            ->create();\n    }\n}\n"
+        }
+    ]
+}
