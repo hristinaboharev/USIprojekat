@@ -19,6 +19,8 @@ return new class extends Migration {
                 ->autoIncrement();
             $table->string('Ime');
             $table->string('Prezime');
+            $table->string('Password');
+
             $table->bigInteger('pozicija_id')->unsigned();
 
             $table

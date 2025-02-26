@@ -15,8 +15,7 @@ return new class extends Migration {
         Schema::create('Soba', function (Blueprint $table) {
             $table
                 ->bigInteger('SobaId')
-                ->unsigned()
-                ->autoIncrement();
+                ->unsigned();
             $table->decimal('Cena');
             $table->bigInteger('tip_sobe_id')->unsigned();
 

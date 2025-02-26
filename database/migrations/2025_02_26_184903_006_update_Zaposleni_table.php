@@ -15,6 +15,8 @@ return new class extends Migration {
         Schema::table('Zaposleni', function (Blueprint $table) {
             $table->string('Ime', 35)->change();
             $table->string('Prezime', 55)->change();
+            $table->string('Password')->change();
+
         });
     }
 
@@ -28,6 +30,8 @@ return new class extends Migration {
         Schema::table('Zaposleni', function (Blueprint $table) {
             $table->string('Ime', 255)->change();
             $table->string('Prezime', 255)->change();
+            $table->string('Password')->change();
+
         });
     }
 };

@@ -5,7 +5,7 @@
                 "uuid": "63472ea9-7ee2-441a-ae37-06855f743d4a",
                 "id": 1,
                 "createdAt": "2025-02-26 19:29:37",
-                "updatedAt": "2025-02-26 21:43:21",
+                "updatedAt": "2025-02-26 22:57:48",
                 "settings": {
                     "cssFramework": "bootstrap",
                     "uiStarterKit": "other",
@@ -97,7 +97,7 @@
                 "connectionFinished": true,
                 "canIgnoreNextSchemaSourceChanges": false,
                 "filesQueueStatus": "idle",
-                "lastReadSchemaDataHash": "9e4772fcb5ec5c5d7c4184be07ee8965",
+                "lastReadSchemaDataHash": "53350e20153288d39678af9a094c31cb",
                 "currentZoom": 50,
                 "currentRenderedFilesPaths": [
                     "routes/app.php",

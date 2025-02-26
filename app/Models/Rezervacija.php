@@ -30,7 +30,7 @@ class Rezervacija extends Model
         return $this->belongsTo(
             Zaposleni::class,
             'zaposleni_id',
-            'Zaposleni_id'
+            'ZaposleniId'
         );
     }
 }

@@ -19,7 +19,7 @@ class RezervacijaSeeder extends Seeder
                 'DatumOdjave' => '2025-03-05 12:00:00', // 5. mart 2025. u 12:00
                 // 'Status' => 1,
                 'gost_id' => 1,
-                'soba_id' => 1,
+                'soba_id' => 101,
                 'zaposleni_id' => 3
             ],
             [
@@ -27,7 +27,7 @@ class RezervacijaSeeder extends Seeder
                 'DatumOdjave' => '2025-03-06 11:00:00', // 6. mart 2025. u 11:00
                 // 'Status' => 1,
                 'gost_id' => 2,
-                'soba_id' => 1,
+                'soba_id' => 101,
                 'zaposleni_id' => 2
             ],
             [
@@ -35,7 +35,7 @@ class RezervacijaSeeder extends Seeder
                 'DatumOdjave' => '2025-03-07 10:00:00', // 7. mart 2025. u 10:00
                 // 'Status' => 2,
                 'gost_id' => 3,
-                'soba_id' => 3,
+                'soba_id' => 202,
                 'zaposleni_id' => 2
             ],
             [
@@ -43,7 +43,7 @@ class RezervacijaSeeder extends Seeder
                 'DatumOdjave' => '2025-03-08 09:00:00', // 8. mart 2025. u 09:00
                 // 'Status' => 1,
                 'gost_id' => 4,
-                'soba_id' => 3,
+                'soba_id' => 202,
                 'zaposleni_id' => 1
             ],
             [
@@ -51,7 +51,7 @@ class RezervacijaSeeder extends Seeder
                 'DatumOdjave' => '2025-03-09 15:00:00', // 9. mart 2025. u 15:00
                 // 'Status' => 1,
                 'gost_id' => 5,
-                'soba_id' => 4,
+                'soba_id' => 401,
                 'zaposleni_id' => 1
             ]
         ]);

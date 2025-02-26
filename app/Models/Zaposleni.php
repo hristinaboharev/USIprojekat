@@ -12,16 +12,20 @@ class Zaposleni extends Authenticatable
     use HasFactory;
     use Notifiable;
 
-    protected $table = 'users';
+    protected $table = 'Zaposleni'; // Naziv tabele
 
-    protected $fillable = ['Ime', 'Prezime', 'Password'];
+    protected $primaryKey = 'ZaposleniId'; // Ispravan primarni ključ
 
-    protected $hidden = ['Password'];
+    public $timestamps = false; // Ako nema created_at i updated_at kolone
+
+    protected $fillable = ['Ime', 'Prezime', 'pozicija_id', 'password']; // Mora biti 'password', ne 'Password'
+
+    protected $hidden = ['password']; // Laravel podrazumeva "password", ne "Password"
+
 
     protected function casts(): array
     {
         return [
-            'Email' => 'datetime',
             'Password' => 'hashed',
         ];
     }
@@ -31,7 +35,7 @@ class Zaposleni extends Authenticatable
         return $this->hasMany(
             Rezervacija::class,
             'zaposleni_id',
-            'Zaposleni_id'
+            'ZaposleniId'
         );
     }
 }
