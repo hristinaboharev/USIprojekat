@@ -19,7 +19,8 @@ return new class extends Migration {
                 ->autoIncrement();
             $table->dateTime('DatumPrijave');
             $table->dateTime('DatumOdjave');
-            $table->integer('Status');
+            // $table->integer('Status');
+            $table->enum('Status', [-1, 0, 1])->default(0);
             $table->bigInteger('gost_id')->unsigned();
             $table->bigInteger('soba_id')->unsigned();
             $table->bigInteger('zaposleni_id')->unsigned();
@@ -38,8 +39,8 @@ return new class extends Migration {
                 ->onUpdate('cascade');
             $table
                 ->foreign('zaposleni_id')
-                ->references('Zaposleni_id')
-                ->on('users')
+                ->references('ZaposleniId')
+                ->on('Zaposleni')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
         });

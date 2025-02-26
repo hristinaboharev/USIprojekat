@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Pozicija;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PozicijaSeeder extends Seeder
 {
@@ -12,8 +13,9 @@ class PozicijaSeeder extends Seeder
      */
     public function run(): void
     {
-        Pozicija::factory()
-            ->count(5)
-            ->create();
+        DB::table('Pozicija')->insert([
+            ['NazivPozicije' => 'Recepcioner'],
+            ['NazivPozicije' => 'Administrator'],
+        ]);
     }
 }

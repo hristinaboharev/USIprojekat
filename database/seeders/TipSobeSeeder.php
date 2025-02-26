@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\TipSobe;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class TipSobeSeeder extends Seeder
 {
@@ -12,8 +13,15 @@ class TipSobeSeeder extends Seeder
      */
     public function run(): void
     {
-        TipSobe::factory()
-            ->count(5)
-            ->create();
+        // TipSobe::factory()
+        //     ->count(5)
+        //     ->create();
+
+        DB::table('TipSobe')->insert([
+            ['TipSobe' => 'Jednokrevetna'],
+            ['TipSobe' => 'Dvokrevetna'],
+            ['TipSobe' => 'Trokrevetna'],
+            ['TipSobe' => 'Apartman'],
+        ]);
     }
 }

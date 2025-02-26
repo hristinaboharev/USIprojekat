@@ -5,7 +5,7 @@
                 "uuid": "63472ea9-7ee2-441a-ae37-06855f743d4a",
                 "id": 1,
                 "createdAt": "2025-02-26 19:29:37",
-                "updatedAt": "2025-02-26 19:52:38",
+                "updatedAt": "2025-02-26 20:44:25",
                 "settings": {
                     "cssFramework": "bootstrap",
                     "uiStarterKit": "other",
@@ -24,7 +24,7 @@
                     "schemaReaderDbDatabase": "vemto_schema_reader",
                     "laravelVersion": "11.0"
                 },
-                "canShowSchemaSourceChangesAlert": false,
+                "canShowSchemaSourceChangesAlert": true,
                 "codeGenerationSettings": {
                     "models": true,
                     "factories": true,
@@ -95,9 +95,9 @@
                 },
                 "vthemeCdn": "https://cdn.tailwindcss.com",
                 "connectionFinished": true,
-                "canIgnoreNextSchemaSourceChanges": true,
+                "canIgnoreNextSchemaSourceChanges": false,
                 "filesQueueStatus": "idle",
-                "lastReadSchemaDataHash": "68e3116e1215351a1a65e502accadb32",
+                "lastReadSchemaDataHash": "1ed89d222e13c83d13352622c60a66ee",
                 "currentZoom": 50,
                 "currentRenderedFilesPaths": [
                     "routes/app.php",
@@ -129,7 +129,9 @@
                     "database/seeders/RezervacijaSeeder.php",
                     "app/Policies/RezervacijaPolicy.php",
                     "database/seeders/DatabaseSeeder.php"
-                ]
+                ],
+                "currentSchemaError": null,
+                "currentSchemaErrorStack": null
             },
             "__tableData": {
                 "count": 1,
