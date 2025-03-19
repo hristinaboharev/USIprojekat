@@ -18,6 +18,7 @@
                         <th>Datum prijave</th>
                         <th>Datum odjave</th>
                         <th>Status</th>
+                        <th>Opcije</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,6 +38,18 @@
                                 @else
                                     <span class="badge bg-danger">Otkazano</span>
                                 @endif
+                            </td>
+                            <td>
+                                <!-- Dugme za izmenu -->
+                                <a href="{{ route('rezervacija.edit', $rezervacija->RezervacijaId) }}" class="btn btn-warning btn-sm">Izmeni</a>
+
+
+                                <!-- Dugme za brisanje -->
+                                <form action="{{ route('rezervacija.obrisi', $rezervacija->RezervacijaId) }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Da li ste sigurni da želite da obrišete ovu rezervaciju?')">Obriši</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

@@ -15,6 +15,8 @@ class Rezervacija extends Model
 
     protected $guarded = [];
 
+    protected $primaryKey = 'RezervacijaId';
+
     public function gost()
     {
         return $this->belongsTo(Gost::class, 'gost_id', 'GostId');

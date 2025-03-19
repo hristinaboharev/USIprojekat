@@ -38,4 +38,9 @@ class Zaposleni extends Authenticatable
             'ZaposleniId'
         );
     }
+
+    public function pozicija()
+    {
+        return $this->belongsTo(Pozicija::class, 'pozicija_id', 'PozicijaId');
+    }
 }
