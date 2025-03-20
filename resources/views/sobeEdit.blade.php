@@ -20,15 +20,17 @@
         </div>
 
         <div class="mb-3">
-            <label for="tip_sobe" class="form-label">Tip Sobe</label>
-            <select class="form-select" id="tip_sobe" name="tip_sobe_id" required>
+            <label for="tip_sobe_id" class="form-label">Tip Sobe</label>
+            <select class="form-select" id="tip_sobe_id" name="tip_sobe_id" required>
                 @foreach ($tipsobe as $tip)
-                    <option value="{{ $tip->PozicijaId }}" {{ $soba->tip_sobe_id == $tip->PozicijaId ? 'selected' : '' }}>
+                    <option value="{{ $tip->TipSobeId }}" 
+                            @selected($soba->tip_sobe_id == $tip->TipSobeId)>
                         {{ $tip->TipSobe }}
                     </option>
                 @endforeach
             </select>
         </div>
+        
 
         <button type="submit" class="btn btn-primary">Sačuvaj izmenu</button>
 

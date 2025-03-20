@@ -30,9 +30,9 @@ class SobaController extends Controller
 
     public function update(Request $request, $id)
     {
-        $sobe = Soba::findOrFail($id);
+        $soba = Soba::findOrFail($id);
 
-        $sobe->update([
+        $soba->update([
             'Cena' => $request->Cena,
             'tip_sobe_id' => $request->tip_sobe_id,
         ]);
