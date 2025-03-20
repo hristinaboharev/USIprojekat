@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TipSobe;
 use Illuminate\Http\Request;
 use App\Models\Soba;
 
@@ -9,7 +10,42 @@ class SobaController extends Controller
 {
     public function index()
     {
-        $sobe = Soba::all();
-        return view('sobe', compact('sobe'));
+        $soba = Soba::all();
+        return view('soba', compact('soba'));
+    }
+
+
+
+    
+    public function edit($id){
+        $soba= Soba::findOrFail($id);
+        
+
+        $tipsobe=TipSobe::all();
+
+
+        return view('sobeEdit', compact('soba', 'tipsobe'));
+    }
+
+
+    public function update(Request $request, $id)
+    {
+        $sobe = Soba::findOrFail($id);
+
+        $sobe->update([
+            'Cena' => $request->Cena,
+            'tip_sobe_id' => $request->tip_sobe_id,
+        ]);
+
+        return redirect()->route('sobe')->with('success', 'Soba je uspešno ažurirana.');
+    }
+
+    public function delete($id){
+
+        $sobe = Soba::findOrFail($id);
+        $sobe->delete();
+
+        return redirect()->route('sobe')->with('success', 'Soba je uspešno obrisana.');
+    
     }
 }

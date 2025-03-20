@@ -13,6 +13,7 @@ class Soba extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'SobaId';
     protected $guarded = [];
 
     public function tipSobe()

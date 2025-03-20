@@ -49,7 +49,6 @@ class RezervacijaController extends Controller
     {
         $rezervacija = Rezervacija::findOrFail($id);
 
-        // Pronađi i ažuriraj rezervaciju sa podacima sa forme
         $rezervacija->update([
             'gost_id' => $request->gost_id,
             'soba_id' => $request->soba_id,
