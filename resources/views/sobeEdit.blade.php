@@ -34,7 +34,7 @@
 
         <button type="submit" class="btn btn-primary">Sačuvaj izmenu</button>
 
-        <!-- Dugme za otkazivanje (preusmeravanje na listu soba) -->
+        <!-- Dugme za otkazivanje -->
         <a href="{{ route('sobe') }}" class="btn btn-secondary">Otkazi</a>
     </form>
 </div>

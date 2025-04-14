@@ -31,7 +31,7 @@
 
         <button type="submit" class="btn btn-primary">Sačuvaj izmenu</button>
 
-        <!-- Dugme za otkazivanje (preusmeravanje na listu zaposlenih) -->
+        <!-- Dugme za otkazivanje-->
         <a href="{{ route('zaposleni') }}" class="btn btn-secondary">Otkazi</a>
     </form>
 </div>

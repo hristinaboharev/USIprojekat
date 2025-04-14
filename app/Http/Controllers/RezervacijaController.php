@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Rezervacija;
 use App\Models\Soba; 
 use App\Models\Zaposleni; 
+use App\Models\TipSobe;
+use App\Models\Gost;
 use Carbon\Carbon; // zbog datetime
 
 class RezervacijaController extends Controller
@@ -32,14 +34,18 @@ class RezervacijaController extends Controller
         $rezervacija = Rezervacija::findOrFail($id); // Preuzimanje rezervacije prema ID-u
         $sobe = Soba::all(); // Preuzimanje svih soba
         $zaposleni = Zaposleni::all(); // Preuzimanje svih zaposlenih
+        $gosti = Gost::all();
+        $tipsobe =TipSobe::all(); // Dodaj tipove soba
 
-        $gost = $rezervacija->gost; // Trenutni gost koji je vezan za ovu rezervaciju
+
+        // Preuzmi cenu sobe povezane sa ovom rezervacijom
+        $cenaSobe = $rezervacija->soba->Cena; 
 
         // Formatiranje datuma u format koji `datetime-local` input očekuje
         $rezervacija->DatumPrijave = Carbon::parse($rezervacija->DatumPrijave)->format('Y-m-d\TH:i');
         $rezervacija->DatumOdjave = Carbon::parse($rezervacija->DatumOdjave)->format('Y-m-d\TH:i');
     
-        return view('edit', compact('rezervacija', 'sobe', 'zaposleni', 'gost'));
+        return view('edit', compact('rezervacija', 'sobe', 'zaposleni', 'gosti','tipsobe', 'cenaSobe'));
     }
     
 
