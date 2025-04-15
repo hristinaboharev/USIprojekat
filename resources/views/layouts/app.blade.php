@@ -9,12 +9,36 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('pocetna') }}">Početna</a>
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="{{ route('zaposleni') }}">Zaposleni</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ route('sobe') }}">Sobe</a></li>
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('pocetna') }}">Početna</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('zaposleni') }}">Zaposleni</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('sobe') }}">Sobe</a>
+                </li>
             </ul>
-            <a href="{{ route('login') }}" class="btn btn-primary ms-auto">Login</a>
+
+            <!-- Link za login/logout sa desne strane -->
+            <ul class="navbar-nav ml-auto">
+                @auth
+                    <!-- Ako je korisnik ulogovan, prikazi logout dugme -->
+                    <li class="nav-item">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-link nav-link">Logout</button>
+                        </form>
+                    </li>
+                @else
+                    <!-- Ako korisnik nije ulogovan, prikazi login dugme -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('login') }}">Login</a>
+                    </li>
+                @endauth
+            </ul>
         </div>
     </nav>
 
