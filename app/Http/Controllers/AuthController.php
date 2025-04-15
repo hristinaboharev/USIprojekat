@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use App\Models\Zaposleni;
 
 class AuthController extends Controller
 {
@@ -16,26 +16,31 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'zaposleni_id' => 'required|integer',
+            'password' => 'required|string',
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+        // Pronađi zaposlenog po ID-u
+        $zaposleni = Zaposleni::where('ZaposleniId', $credentials['zaposleni_id'])->first();
+
+        if (!$zaposleni) {
+            return back()->withErrors(['Zaposleni ID nije pronađen.']);
+        }
+
+        // Provera lozinke
+        if ($credentials['password'] === $zaposleni->Password) {
+            Auth::login($zaposleni);
             return redirect()->intended('/');
         }
 
-        return back()->withErrors([
-            'email' => 'Pogrešan email ili lozinka.',
-        ])->onlyInput('email');
+        return back()->withErrors(['Pogrešna lozinka.']);
+
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return redirect('/login');
+        return redirect()->route('login');
     }
 
 }

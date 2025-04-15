@@ -10,6 +10,8 @@ class ZaposleniController extends Controller
 {
     public function index()
     {
+
+        
         $zaposleni = Zaposleni::all();
         return view('zaposleni', compact('zaposleni'));
     }
@@ -18,6 +20,10 @@ class ZaposleniController extends Controller
 
 
     public function obrisi($id){
+
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
 
         $zaposleni = Zaposleni::findOrFail($id);
         $zaposleni->delete();
@@ -28,6 +34,12 @@ class ZaposleniController extends Controller
 
 
     public function edit($id){
+
+
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
+
         $zaposleni= Zaposleni::findOrFail($id);
         
 
@@ -40,6 +52,11 @@ class ZaposleniController extends Controller
 
     public function update(Request $request, $id)
     {
+
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
+
         $zaposleni = Zaposleni::findOrFail($id);
 
         $zaposleni->update([

@@ -10,6 +10,8 @@ class SobaController extends Controller
 {
     public function index()
     {
+
+
         $soba = Soba::all();
         return view('soba', compact('soba'));
     }
@@ -18,9 +20,13 @@ class SobaController extends Controller
 
     
     public function edit($id){
-        $soba= Soba::findOrFail($id);
-        
 
+
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
+
+        $soba= Soba::findOrFail($id);
         $tipsobe=TipSobe::all();
 
 
@@ -30,6 +36,12 @@ class SobaController extends Controller
 
     public function update(Request $request, $id)
     {
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
+
+
+
         $soba = Soba::findOrFail($id);
 
         $soba->update([
@@ -41,6 +53,11 @@ class SobaController extends Controller
     }
 
     public function delete($id){
+
+
+        if (auth()->user()->pozicija_id != 2) {
+            abort(403, 'Nemate privilegije za pristup ovoj stranici.');
+        }
 
         $sobe = Soba::findOrFail($id);
         $sobe->delete();

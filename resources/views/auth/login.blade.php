@@ -13,8 +13,8 @@
         @csrf
 
         <div class="mb-3">
-            <label for="email" class="form-label">Email adresa</label>
-            <input type="email" name="email" class="form-control" value="{{ old('email') }}" required autofocus>
+            <label for="zaposleni_id" class="form-label">Zaposleni ID</label>
+            <input type="number" name="zaposleni_id" class="form-control" value="{{ old('zaposleni_id') }}" required autofocus>
         </div>
 
         <div class="mb-3">

@@ -18,17 +18,16 @@ class Zaposleni extends Authenticatable
 
     public $timestamps = false; // Ako nema created_at i updated_at kolone
 
-    protected $fillable = ['Ime', 'Prezime', 'pozicija_id', 'password']; // Mora biti 'password', ne 'Password'
+    protected $fillable = ['Ime', 'Prezime', 'pozicija_id', 'Password']; // Mora biti 'password', ne 'Password'
 
-    protected $hidden = ['password']; // Laravel podrazumeva "password", ne "Password"
+    protected $hidden = ['Password']; // Laravel podrazumeva "password", ne "Password"
 
 
-    protected function casts(): array
+    public function getAuthPassword()
     {
-        return [
-            'Password' => 'hashed',
-        ];
+        return $this->Password;
     }
+
 
     public function rezervacijas()
     {
@@ -43,4 +42,6 @@ class Zaposleni extends Authenticatable
     {
         return $this->belongsTo(Pozicija::class, 'pozicija_id', 'PozicijaId');
     }
+
+    
 }
