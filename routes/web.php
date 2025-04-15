@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RezervacijaController;
 use App\Http\Controllers\SobaController;
 use App\Http\Controllers\ZaposleniController;
+use App\Http\Controllers\AuthController;
+
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -69,11 +71,13 @@ Route::delete('/sobe/{id}', [SobaController::class, 'delete'])->name('soba.delet
 
 
 // Stranica za login (ugrađeni Laravel auth)
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
+Route::get('/', function () {
+    return view('pocetna'); 
+})->middleware('auth');
 
 
 

@@ -41,7 +41,7 @@ class RezervacijaController extends Controller
         // Preuzmi cenu sobe povezane sa ovom rezervacijom
         $cenaSobe = $rezervacija->soba->Cena; 
 
-        // Formatiranje datuma u format koji `datetime-local` input očekuje
+        
         $rezervacija->DatumPrijave = Carbon::parse($rezervacija->DatumPrijave)->format('Y-m-d\TH:i');
         $rezervacija->DatumOdjave = Carbon::parse($rezervacija->DatumOdjave)->format('Y-m-d\TH:i');
     

@@ -35,7 +35,7 @@
         <div class="mb-3">
             <label for="gost_id" class="form-label">Gost</label>
             <select class="form-select" id="gost_id" name="gost_id" required>
-                @foreach ($gosti as $gost) <!-- Pretpostavljam da je ovo lista gostiju -->
+                @foreach ($gosti as $gost) 
                     <option value="{{ $gost->GostId }}" 
                             @selected($rezervacija->gost_id == $gost->GostId)>{{ $gost->Ime }} {{ $gost->Prezime }}
                     </option>
