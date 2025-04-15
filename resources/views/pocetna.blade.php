@@ -7,6 +7,13 @@
     @if($rezervacije->isEmpty())
         <div class="alert alert-warning text-center">Nema dostupnih rezervacija.</div>
     @else
+
+
+    <div class="text-start mt-4">
+        <a href="{{ route('rezervacija.create') }}" class="btn btn-success">Dodaj novu rezervaciju</a>
+    </div>
+    
+    <br>
         <div class="table-responsive">
             <table class="table table-striped table-hover">
                 <thead class="table-dark">

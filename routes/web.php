@@ -58,4 +58,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
 
+// Stranica za kreiranje nove rezervacije
+Route::get('/rezervacija/dodaj', [RezervacijaController::class, 'create'])->name('rezervacija.create');
+Route::post('/rezervacija/dodaj', [RezervacijaController::class, 'store'])->name('rezervacija.store');
 

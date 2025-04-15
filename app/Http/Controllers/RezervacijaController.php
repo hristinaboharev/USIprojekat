@@ -68,5 +68,40 @@ class RezervacijaController extends Controller
     }
 
 
+    public function create()
+    {
+        $gosti = Gost::all();
+        $sobe = Soba::all();
+        $zaposleni = Zaposleni::all();
+
+        return view('create', compact('gosti', 'sobe', 'zaposleni'));
+    }
+
+    public function store(Request $request)
+{
+    $request->validate([
+        'GostId' => 'required|exists:gost,GostId',  // Ispravi naziv tabele
+        'SobaId' => 'required|exists:soba,SobaId',
+        'ZaposleniId' => 'required|exists:zaposleni,ZaposleniId',
+        'DatumPrijave' => 'required|date',
+        'DatumOdjave' => 'required|date|after_or_equal:DatumPrijave',
+        'Status' => 'required|in:0,1,2',
+    ]);
+    
+    // Dodavanje nove rezervacije u bazu
+    Rezervacija::create([
+        'gost_id' => $request->GostId,  
+        'soba_id' => $request->SobaId, 
+        'zaposleni_id' => auth()->user()->ZaposleniId,
+        'DatumPrijave' => Carbon::parse($request->DatumPrijave), 
+        'DatumOdjave' => Carbon::parse($request->DatumOdjave),
+        'Status' => $request->Status,
+    ]);
+
+    return redirect()->route('pocetna')->with('success', 'Rezervacija uspešno dodata.');
+}
+
+
+    
 
 }
