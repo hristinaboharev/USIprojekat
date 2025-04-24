@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="text-center mb-4">Lista zaposlenih</h1>
+    <h1 class="text-center mb-4" style="color: #303030;">Lista zaposlenih</h1>
 
     <table class="table table-striped">
         <thead>

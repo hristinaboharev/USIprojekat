@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="text-center mb-4">Izmeni zaposlenog</h1>
+    <h1 class="text-center mb-4" style="color: #303030;">Izmeni zaposlenog</h1>
 
     <form action="{{ route('zaposleni.update', $zaposleni->ZaposleniId) }}" method="POST">
         @csrf

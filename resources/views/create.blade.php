@@ -58,7 +58,7 @@
         <input type="hidden" name="Status" value="0">
 
 
-        <button type="submit" class="btn btn-success">Sačuvaj</button>
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
         <a href="{{ route('pocetna') }}" class="btn btn-secondary">Nazad</a>
     </form>
 </div>

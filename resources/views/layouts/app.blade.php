@@ -29,13 +29,13 @@
                     <li class="nav-item">
                         <form action="{{ route('logout') }}" method="POST" class="d-inline">
                             @csrf
-                            <button type="submit" class="btn btn-link nav-link">Logout</button>
+                            <button type="submit" style="background-color: #E3E3E3; border: 1px solid #767676; border-radius: 5px; padding: 3px 15px; color: #1E1E1E; text-decoration: none;">Logout</button>
                         </form>
                     </li>
                 @else
                     <!-- Ako korisnik nije ulogovan, prikazi login dugme -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Login</a>
+                        <a style="background-color: #E3E3E3; border: 1px solid #767676; border-radius: 5px; padding: 3px 15px; color: #1E1E1E; text-decoration: none;" href="{{ route('login') }}">Login</a>
                     </li>
                 @endauth
             </ul>

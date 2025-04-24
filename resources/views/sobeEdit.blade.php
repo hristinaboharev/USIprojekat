@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="text-center mb-4">Izmeni sobu</h1>
+    <h1 class="text-center mb-4" style="color: #303030;">Izmeni sobu</h1>
 
     <form action="{{ route('soba.update', $soba->SobaId) }}" method="POST">
         @csrf
@@ -10,7 +10,7 @@
 
 
         <div class="mb-3">
-            <label for="SobaId" class="form-label">SobaId</label>
+            <label for="SobaId" class="form-label">Soba ID</label>
             <input type="text" class="form-control" id="SobaId" name="SobaId" value="{{ $soba->SobaId }}" readonly>
         </div>
         

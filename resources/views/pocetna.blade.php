@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="text-center mb-4">Spisak rezervacija</h1>
+    <h1 class="text-center mb-4" style="color: #303030;">Spisak rezervacija</h1>
 
     @if($rezervacije->isEmpty())
         <div class="alert alert-warning text-center">Nema dostupnih rezervacija.</div>
