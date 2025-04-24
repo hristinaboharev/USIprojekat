@@ -10,11 +10,14 @@
 
 
     <div class="text-start mt-4">
-        <a href="{{ route('rezervacija.create') }}" class="btn btn-success">Dodaj novu rezervaciju</a>
+        
+        <a href="{{ route('rezervacija.create') }}" class="btn btn-success" style="background-color: #ECEFCA; color: #303030; border: 2px solid #ECEFCA;">
+            <b>Dodaj novu rezervaciju</b>
+        </a>
     </div>
     
     <br>
-        <div class="table-responsive">
+        <div class="table-responsive" >
             <table class="table table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
@@ -39,11 +42,11 @@
                             <td>{{ $rezervacija->DatumOdjave }}</td>
                             <td>
                                 @if($rezervacija->Status == 1)
-                                    <span class="badge bg-success">Potvrđeno</span>
+                                    <span style="background-color: #adf7b6; border: 2px solid #adf7b6; border-radius: 5px; padding: 2px 4px;">Potvrđeno</span>
                                 @elseif($rezervacija->Status == 0)
-                                    <span class="badge bg-warning">Na čekanju</span>
+                                    <span style="background-color: #ffee93; border: 2px solid #ffee93; border-radius: 5px; padding: 2px 4px;">Na čekanju</span>
                                 @else
-                                    <span class="badge bg-danger">Otkazano</span>
+                                    <span style="background-color: #ffc09f; border: 2px solid #ffc09f; border-radius: 5px; padding: 2px 5px;">Otkazano</span>
                                 @endif
                             </td>
                             <td>

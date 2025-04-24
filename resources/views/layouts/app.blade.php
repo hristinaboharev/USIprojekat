@@ -6,7 +6,7 @@
     <title>@yield('title', 'USI projekat')</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
-<body>
+<body style="background-color: #94B4C1;"    >
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
 

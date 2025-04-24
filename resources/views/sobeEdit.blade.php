@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="text-center mb-4">Izmeni Sobu</h1>
+    <h1 class="text-center mb-4">Izmeni sobu</h1>
 
     <form action="{{ route('soba.update', $soba->SobaId) }}" method="POST">
         @csrf
